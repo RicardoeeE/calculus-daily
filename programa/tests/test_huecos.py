@@ -204,9 +204,10 @@ class TestHuecosEnSesion(unittest.TestCase):
         ex = elegir_examen(date.today())
         if ex is None:
             self.skipTest("sin examen proximo")
-        it = iter([""] + ["1"] * 20)   # «1» se lee en cualquier tipo de ficha
+        # «1» no se lee en todos los tipos de ficha: si se agotan, «q» entrega el simulacro.
+        it = iter([""] + ["1"] * 20)
         salida = io.StringIO()
-        with mock.patch.object(builtins, "input", lambda p: next(it)), redirect_stdout(salida), \
+        with mock.patch.object(builtins, "input", lambda p: next(it, "q")), redirect_stdout(salida), \
                 mock.patch.object(practica, "elegir_examen", lambda dia, nombre=None: ex):
             practica.sesion_simulacro(self.fichas, date.today(), None, git=False)
         self.assertNotIn("Ejemplo con huecos", salida.getvalue())
