@@ -39,7 +39,7 @@ class TestSesionCompleta(unittest.TestCase):
         self.assertEqual(len(pendientes), 2)
         v1 = self.fichas[pendientes[0]["ficha"]].variante(pendientes[0]["semilla"])
         # ... "s" (se rinde), causa 3, sensacion 4 y un comentario
-        respuestas = iter(["4", v1.solucion_texto, "2", "0", "p", "s", "3", "4", "hoy bien"])
+        respuestas = iter(["4", v1.respuesta_modelo, "2", "0", "p", "s", "3", "4", "hoy bien"])
         salida = io.StringIO()
         # Las tecnicas nuevas piden un Enter tras el ejemplo resuelto.
         entrada = lambda p: "" if "Enter para seguir" in p else next(respuestas)
@@ -77,11 +77,11 @@ class TestSesionCompleta(unittest.TestCase):
         x = next(c for c in cola if c["tipo"] != "algebra")
         v = self.fichas[x["ficha"]].variante(x["semilla"])
         self.assertFalse(json.loads(correr("comprobar", x["ficha"], str(x["semilla"]), "x^99"))["correcto"])
-        ok = json.loads(correr("comprobar", x["ficha"], str(x["semilla"]), v.solucion_texto))
+        ok = json.loads(correr("comprobar", x["ficha"], str(x["semilla"]), v.respuesta_modelo))
         self.assertTrue(ok["correcto"])
         self.assertTrue(correr("pista", x["ficha"], str(x["semilla"]), "1").strip())
         r = json.loads(correr("registrar", x["ficha"], str(x["semilla"]), "--confianza", "2",
-                              "--pistas", "1", "--respuesta", v.solucion_texto))
+                              "--pistas", "1", "--respuesta", v.respuesta_modelo))
         # El «x^99» de antes cuenta como fallo: acertar despues vale 2.
         self.assertEqual((r["nota"], r["fallos"]), (2, 1))
         self.assertEqual(len(json.loads(correr("cola"))), 4)
