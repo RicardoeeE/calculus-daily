@@ -69,6 +69,10 @@ Los detalles (nota objetiva, FSRS, dominio, grafo de técnicas, protección de d
 .venv\Scripts\python.exe programa\practica.py ventana --prueba                   # humo de la ventana
 ```
 
+## Cómo está hecho
+
+Hecho con ayuda de IA, como herramienta propia. Cada clave se comprueba con SymPy y el comportamiento lo cubre la batería de pruebas.
+
 ## Licencia
 
 Código: [MIT](LICENSE) © 2026 Ricardo Eiras. Documentación de `programa/docs/`: CC BY 4.0. KaTeX: MIT.

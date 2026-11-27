@@ -143,6 +143,10 @@ Cards live in `programa/fichas/*.toml`. Each needs an `id`, `tipo`, `tecnica`, `
 - [ ] Personal FSRS parameters once there are enough reviews (calibration is already reported).
 - [ ] English interface.
 
+## How it was built
+
+Built with AI assistance as my own tooling. Every exercise key is checked with SymPy and the behaviour is covered by the test suite.
+
 ## License
 
 Code: [MIT](LICENSE) © 2026 Ricardo Eiras. Documentation in `programa/docs/`: CC BY 4.0. KaTeX: MIT (see `programa/interfaz/katex/LICENSE`).
