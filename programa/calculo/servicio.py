@@ -319,10 +319,11 @@ class Sesion:
                 "pistas_vistas": pistas, "fallos": fallos, "solucion_disponible": pistas >= 2 or fallos >= 1}
 
     @seguro
-    def cola(self, minimo=False):
+    def cola(self, minimo=False, dia=None):
         """Ejercicios pendientes de hoy (los mismos que `practica.py cola`), con
-        `numero` y `total` del dia y el `ejemplo` resuelto donde toca."""
-        dia = self.hoy()
+        `numero` y `total` del dia y el `ejemplo` resuelto donde toca. `dia`: el de
+        la sesion, si no es hoy (la terminal lo recibe al empezar)."""
+        dia = dia or self.hoy()
         completa = cola_guardada(self.cache, self.fichas, dia, minimo, completa=True)
         hechas = hechas_hoy(dia)
         salida, pares = [], []

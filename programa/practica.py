@@ -377,7 +377,7 @@ def _sensacion_final(s):
 def sesion_interactiva(fichas, dia, minimo, git=True):
     _revision_si_toca(fichas, dia)
     s = _servicio(fichas)
-    pendientes = s.cola(minimo)["ejercicios"]
+    pendientes = s.cola(minimo, dia)["ejercicios"]
     if not pendientes:
         print("Hoy ya esta todo hecho (o no hay nada que tocar). Buen trabajo.")
         return

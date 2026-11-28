@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 import practica
-from calculo import registro, sesion, tutela
+from calculo import planificador, registro, sesion, tutela
 from calculo.fichas import cargar
 
 
@@ -23,6 +23,9 @@ class TestSesionCompleta(unittest.TestCase):
             mock.patch.object(practica, "CACHE", self.tmp / ".cache"),
             mock.patch.object(tutela, "NOTAS", self.tmp / "notas.jsonl"),
             mock.patch.object(tutela, "REVISIONES", self.tmp / "revisiones"),
+            # sin calendario: la cola no cambia segun el examen que este cerca
+            mock.patch.object(planificador, "CALENDARIO", self.tmp / "sin-calendario.toml"),
+            mock.patch.object(sesion, "CALENDARIO", self.tmp / "sin-calendario.toml"),
         ]
         for p in self.parches:
             p.start()
@@ -63,6 +66,18 @@ class TestSesionCompleta(unittest.TestCase):
         self.assertIn("2 ejercicios, 1 sin ayuda", diario)
         # La cola del dia ya esta vacia.
         self.assertEqual(practica.cola_de_hoy(self.fichas, self.dia, minimo=True), [])
+
+    def test_la_terminal_usa_el_dia_de_la_sesion(self):
+        """La cola de `sesion_interactiva` es la del dia que recibe, no la de la fecha del reloj."""
+        from datetime import timedelta
+        otro = self.dia + timedelta(days=3)
+        vistos = []
+        real = practica.servicio.Sesion.cola
+        with mock.patch.object(practica.servicio.Sesion, "cola",
+                               lambda s, minimo=False, dia=None: vistos.append(dia) or real(s, minimo, dia)), \
+                mock.patch.object(builtins, "input", lambda p: "q"), redirect_stdout(io.StringIO()):
+            practica.sesion_interactiva(self.fichas, otro, minimo=True, git=False)
+        self.assertEqual(vistos, [otro])
 
     def test_modo_revisor(self):
         """Los comandos JSON: cola, comprobar, pista, registrar, cerrar, informe."""
