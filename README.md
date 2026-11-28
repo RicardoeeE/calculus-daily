@@ -8,7 +8,7 @@ A local practice app for derivatives, integrals, partial derivatives and ODEs: i
 
 [![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-485%20passing%20%C2%B7%203%20skipped-brightgreen.svg)](#tests)
+[![Tests](https://img.shields.io/badge/tests-486%20passing%20%C2%B7%203%20skipped-brightgreen.svg)](#tests)
 [![Platform](https://img.shields.io/badge/platform-Windows%20(tested)-0078D6?logo=windows&logoColor=white)](#quick-start)
 [![Offline](https://img.shields.io/badge/offline-no%20account%2C%20no%20cloud-555.svg)](#engineering-highlights)
 
@@ -122,7 +122,7 @@ calculus-daily/
 ## Tests
 
 ```bash
-.venv/bin/python programa/herramientas/pruebas.py                          # 488 tests (485 pass, 3 skipped), about 8 min
+.venv/bin/python programa/herramientas/pruebas.py                          # 489 tests (486 pass, 3 skipped), about 8 min
 .venv/bin/python -B -m unittest discover -s programa/tests -t programa     # the same suite with plain unittest
 .venv/bin/python programa/practica.py ventana --prueba                     # smoke test: opens the window with temp data and closes itself
 ```

@@ -8,7 +8,7 @@ Práctica diaria de derivadas, integrales, derivadas parciales y EDOs: elige lo 
 
 [![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
-[![Pruebas](https://img.shields.io/badge/pruebas-485%20en%20verde%20%C2%B7%203%20omitidas-brightgreen.svg)](README.md#tests)
+[![Pruebas](https://img.shields.io/badge/pruebas-486%20en%20verde%20%C2%B7%203%20omitidas-brightgreen.svg)](README.md#tests)
 [![Plataforma](https://img.shields.io/badge/plataforma-Windows%20(probado)-0078D6?logo=windows&logoColor=white)](#empezar)
 [![Sin conexión](https://img.shields.io/badge/sin%20conexi%C3%B3n-sin%20cuenta%20ni%20nube-555.svg)](README.md#engineering-highlights)
 
@@ -65,7 +65,7 @@ Los detalles (nota objetiva, FSRS, dominio, grafo de técnicas, protección de d
 ## Pruebas
 
 ```bash
-.venv\Scripts\python.exe programa\herramientas\pruebas.py                         # 488 pruebas (485 en verde, 3 omitidas), sin ventanas, unos 8 min
+.venv\Scripts\python.exe programa\herramientas\pruebas.py                         # 489 pruebas (486 en verde, 3 omitidas), sin ventanas, unos 8 min
 .venv\Scripts\python.exe programa\practica.py ventana --prueba                   # humo de la ventana
 ```
 
